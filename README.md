@@ -2,6 +2,8 @@
 
 **Real-time EEG acquisition and visualization in Python.**
 
+![PyEEG-RT 8-channel real-time view](docs/scope.png)
+
 PyEEG-RT turns a low-cost Arduino + ADS1115 front-end into a real-time EEG
 workstation: firmware streams samples over a compact binary protocol, and a
 Python host filters, plots, and records them live. It ships with a hardware-free
