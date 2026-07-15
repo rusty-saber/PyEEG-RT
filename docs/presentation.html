@@ -1,0 +1,110 @@
+<title>PyEEG-RT</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1c1e22;
+    --muted: #5c626b;
+    --rule: #e6e8ec;
+    --accent: #33628f;
+    --code-bg: #f6f7f9;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181b; --text: #e7e8ea; --muted: #a0a5ac;
+      --rule: #2b2e33; --accent: #8fb4d8; --code-bg: #1e2126;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff; --text: #1c1e22; --muted: #5c626b;
+    --rule: #e6e8ec; --accent: #33628f; --code-bg: #f6f7f9;
+  }
+  :root[data-theme="dark"] {
+    --bg: #16181b; --text: #e7e8ea; --muted: #a0a5ac;
+    --rule: #2b2e33; --accent: #8fb4d8; --code-bg: #1e2126;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .page {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(40px, 9vw, 96px) clamp(20px, 6vw, 40px);
+  }
+  .col { max-width: 620px; margin: 0 auto; }
+
+  h1 {
+    font-size: clamp(30px, 6vw, 40px);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  .lead { font-size: clamp(18px, 2.6vw, 20px); color: var(--muted); margin: 0 0 40px; text-wrap: balance; }
+
+  h2 {
+    font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); margin: 40px 0 14px;
+  }
+  p { margin: 0 0 16px; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  li:last-child { border-bottom: none; }
+  li b { font-weight: 600; }
+  li span { color: var(--muted); }
+
+  pre {
+    background: var(--code-bg); border-radius: 8px;
+    padding: 16px 18px; overflow-x: auto; margin: 0;
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.85; color: var(--text);
+  }
+  pre .cm { color: var(--muted); }
+  .req { color: var(--muted); font-size: 15.5px; }
+  .req code, .controls code { font-family: var(--mono); font-size: 13px; color: var(--text); }
+  .controls { color: var(--muted); font-size: 15px; margin-top: 14px; }
+
+  footer {
+    margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: 14px;
+  }
+</style>
+
+<div class="page">
+  <div class="col">
+
+    <h1>PyEEG-RT</h1>
+    <p class="lead">Real-time EEG acquisition and visualization in Python, for a low-cost Arduino and ADS1115 front-end.</p>
+
+    <p>PyEEG-RT reads EEG samples over a serial link, filters them, plots every channel live, and records to file. A built-in simulator runs the whole thing with no hardware attached.</p>
+
+    <h2>Features</h2>
+    <ul>
+      <li><b>Real-time acquisition</b> &mdash; <span>1 to N channels, sampled at a fixed rate.</span></li>
+      <li><b>Reliable link</b> &mdash; <span>compact binary protocol with a checksum and dropped-sample detection.</span></li>
+      <li><b>Live filtering</b> &mdash; <span>band-pass plus a 50/60&nbsp;Hz mains notch; toggle raw or filtered on screen.</span></li>
+      <li><b>Multi-channel display</b> &mdash; <span>scrolling plot with a measured sample-rate readout.</span></li>
+      <li><b>Recording</b> &mdash; <span>save sessions to CSV or EDF.</span></li>
+      <li><b>No hardware needed</b> &mdash; <span>a simulator drives the full pipeline for demos and testing.</span></li>
+    </ul>
+
+    <h2>Requirements</h2>
+    <p class="req">Python 3.10+ with <code>numpy</code>, <code>scipy</code>, <code>pyserial</code>; add <code>pyqtgraph</code> and <code>PyQt6</code> for the live display.</p>
+
+    <h2>Run</h2>
+    <pre><span class="cm"># No hardware &mdash; full pipeline on a synthetic signal</span>
+python main.py --simulate --channels 8 --fs 250
+
+<span class="cm"># Real device</span>
+python main.py --port COM5 --fs 250 --record session.csv</pre>
+    <p class="controls">Display controls: <code>F</code> raw/filtered &middot; <code>R</code> rescale &middot; <code>Q</code> quit.</p>
+
+    <footer>PyEEG-RT &middot; Python 3.10+ &middot; numpy &middot; scipy &middot; pyqtgraph</footer>
+
+  </div>
+</div>

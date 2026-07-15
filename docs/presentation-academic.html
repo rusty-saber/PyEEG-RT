@@ -1,0 +1,250 @@
+<title>PyEEG-RT — Technical Overview</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f6f7f9;
+    --text: #1b1b1e;
+    --muted: #565a61;
+    --rule: #d7dbe0;
+    --accent: #2f4a63;
+    --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17191c; --panel: #1e2126; --text: #e8e6e1; --muted: #a3a7ad;
+      --rule: #33373d; --accent: #90b4d2;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff; --panel: #f6f7f9; --text: #1b1b1e; --muted: #565a61;
+    --rule: #d7dbe0; --accent: #2f4a63;
+  }
+  :root[data-theme="dark"] {
+    --bg: #17191c; --panel: #1e2126; --text: #e8e6e1; --muted: #a3a7ad;
+    --rule: #33373d; --accent: #90b4d2;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .paper {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.62;
+    padding: clamp(28px, 6vw, 72px) clamp(18px, 5vw, 40px);
+  }
+  .col { max-width: 760px; margin: 0 auto; }
+
+  /* ---- title block ---- */
+  .titleblock { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 26px; margin-bottom: 34px; }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 40px);
+    letter-spacing: .005em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .subtitle { font-size: clamp(16px, 2.6vw, 20px); font-style: italic; color: var(--muted); margin: 0 0 16px; }
+  .byline { font-size: 15px; margin: 0; }
+  .byline .placeholder { color: var(--accent); }
+  .meta {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted); margin: 10px 0 0;
+  }
+
+  /* ---- abstract ---- */
+  .abstract { margin: 0 auto 30px; max-width: 640px; }
+  .abstract p { margin: 0; text-align: justify; hyphens: auto; }
+  .abstract .lead {
+    font-variant: small-caps; letter-spacing: .05em; font-weight: 700;
+    font-size: 15px; font-style: normal; margin-right: 8px;
+  }
+
+  /* ---- sections ---- */
+  section { margin-top: 30px; }
+  h2 {
+    font-size: 20px; font-weight: 700; margin: 0 0 10px;
+    padding-bottom: 5px; border-bottom: 1px solid var(--rule);
+  }
+  h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 12px; }
+  p { margin: 0 0 12px; }
+  .paper a { color: var(--accent); }
+
+  ol.tight, ul.tight { margin: 0 0 12px; padding-left: 22px; }
+  ol.tight li, ul.tight li { margin: 4px 0; }
+  b.term { font-weight: 700; }
+
+  /* ---- figure ---- */
+  figure { margin: 22px 0; }
+  .figbox { border: 1px solid var(--rule); border-radius: 3px; padding: 22px 16px; background: var(--panel); overflow-x: auto; }
+  .figbox svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .fig-box-rect { fill: var(--bg); stroke: var(--accent); }
+  .fig-txt { fill: var(--text); font-family: var(--mono); font-size: 12px; }
+  .fig-sub { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+  .fig-arrow { stroke: var(--muted); fill: none; }
+  #ah path { fill: var(--muted); }
+  figcaption { font-size: 14.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+  figcaption b { color: var(--text); font-weight: 700; }
+
+  /* ---- tables ---- */
+  .tbl-wrap { overflow-x: auto; margin: 6px 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  caption { caption-side: top; text-align: left; font-size: 14.5px; color: var(--muted); margin-bottom: 8px; }
+  caption b { color: var(--text); }
+  th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  thead th { border-bottom: 1.5px solid var(--muted); font-weight: 700; }
+  tbody tr:last-child td { border-bottom: 1px solid var(--muted); }
+  td.m, th.m { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+  td.spec { font-variant-numeric: tabular-nums; }
+
+  /* ---- code listing ---- */
+  .listing {
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.8;
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 3px;
+    padding: 14px 18px; overflow-x: auto; margin: 6px 0 4px; color: var(--text);
+  }
+  .listing .cm { color: var(--muted); }
+  .caption-b { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+  .caption-b b { color: var(--text); }
+
+  footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
+    font-size: 13px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
+  }
+</style>
+
+<div class="paper">
+  <div class="col">
+
+    <div class="titleblock">
+      <h1>PyEEG-RT</h1>
+      <p class="subtitle">A Real-Time EEG Acquisition and Visualization System</p>
+      <p class="byline">Prepared by <span class="placeholder">Saber Rzama</span></p>
+      <p class="meta">Technical Overview</p>
+    </div>
+
+    <div class="abstract">
+      <p><span class="lead">Abstract.</span> PyEEG-RT is a software system for acquiring, filtering, visualizing, and recording electroencephalography (EEG) signals in real time from a low-cost Arduino and ADS1115 analog-to-digital converter. Firmware digitizes each channel at a fixed sampling rate and transmits samples over a compact, integrity-checked binary protocol; a Python host converts the samples to microvolts, applies causal band-pass and mains-notch filtering, and presents a live multi-channel display with recording to CSV and EDF. A built-in signal emulator reproduces the full pipeline without hardware, enabling development and automated testing. This document summarizes the system architecture, data protocol, and operation.</p>
+    </div>
+
+    <section>
+      <h2><span class="num">1</span>System Overview</h2>
+      <p>The system separates acquisition from processing. A microcontroller performs timer-paced sampling and framing; the host performs scaling, filtering, display, and storage. Because every stage downstream of the data source shares a single interface, a synthetic source substitutes transparently for hardware, and additional channels or a different front-end require no change to the processing path.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span>Signal Path</h2>
+      <p>Figure 1 shows the flow of a single sample vector from electrode to display. Samples are digitized, framed, and transmitted; the host validates each frame, converts raw counts to input-referred microvolts, and branches to filtering, buffering, visualization, and recording.</p>
+      <figure>
+        <div class="figbox">
+          <svg viewBox="0 0 860 96" role="img" aria-label="Data flow from ADS1115 through serial framing, scaling, filtering, buffering, to display and recording">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z"/>
+              </marker>
+            </defs>
+            <!-- 6 nodes -->
+            <g>
+              <rect class="fig-box-rect" x="6"   y="26" width="120" height="44" rx="3"/>
+              <text class="fig-txt" x="66"  y="46" text-anchor="middle">ADS1115</text>
+              <text class="fig-sub" x="66"  y="60" text-anchor="middle">firmware</text>
+
+              <rect class="fig-box-rect" x="152" y="26" width="112" height="44" rx="3"/>
+              <text class="fig-txt" x="208" y="46" text-anchor="middle">serial</text>
+              <text class="fig-sub" x="208" y="60" text-anchor="middle">frames</text>
+
+              <rect class="fig-box-rect" x="290" y="26" width="112" height="44" rx="3"/>
+              <text class="fig-txt" x="346" y="46" text-anchor="middle">scale</text>
+              <text class="fig-sub" x="346" y="60" text-anchor="middle">counts&#8594;&#181;V</text>
+
+              <rect class="fig-box-rect" x="428" y="26" width="112" height="44" rx="3"/>
+              <text class="fig-txt" x="484" y="46" text-anchor="middle">filter</text>
+              <text class="fig-sub" x="484" y="60" text-anchor="middle">bp + notch</text>
+
+              <rect class="fig-box-rect" x="566" y="26" width="112" height="44" rx="3"/>
+              <text class="fig-txt" x="622" y="46" text-anchor="middle">buffers</text>
+              <text class="fig-sub" x="622" y="60" text-anchor="middle">raw + filt</text>
+
+              <rect class="fig-box-rect" x="704" y="26" width="120" height="44" rx="3"/>
+              <text class="fig-txt" x="764" y="46" text-anchor="middle">display</text>
+              <text class="fig-sub" x="764" y="60" text-anchor="middle">+ record</text>
+            </g>
+            <g class="fig-arrow" stroke-width="1.3">
+              <line x1="126" y1="48" x2="150" y2="48" marker-end="url(#ah)"/>
+              <line x1="264" y1="48" x2="288" y2="48" marker-end="url(#ah)"/>
+              <line x1="402" y1="48" x2="426" y2="48" marker-end="url(#ah)"/>
+              <line x1="540" y1="48" x2="564" y2="48" marker-end="url(#ah)"/>
+              <line x1="678" y1="48" x2="702" y2="48" marker-end="url(#ah)"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption><b>Figure 1.</b> End-to-end signal path. A synthetic emulator can replace the firmware source without altering any downstream stage.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span>Transmission Protocol</h2>
+      <p>Each sample vector is transmitted as one binary frame (Table 1). A two-byte synchronization word delimits frames, a sequence counter permits detection of dropped samples, and an exclusive-or checksum guards frame integrity. At start-up the firmware emits a header declaring its channel count, sample rate, and gain, which the host validates before acquisition begins.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption><b>Table 1.</b> Binary frame layout (little-endian; <i>N</i> = number of channels).</caption>
+          <thead>
+            <tr><th>Offset</th><th>Bytes</th><th>Field</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="spec">0</td><td class="spec">2</td><td class="m">0xAA 0x55</td><td>synchronization word</td></tr>
+            <tr><td class="spec">2</td><td class="spec">1</td><td class="m">seq</td><td>sequence counter, wraps at 256</td></tr>
+            <tr><td class="spec">3</td><td class="spec">2N</td><td class="m">int16 &times; N</td><td>one signed sample per channel</td></tr>
+            <tr><td class="spec">3+2N</td><td class="spec">1</td><td class="m">checksum</td><td>XOR of the sequence and sample bytes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span>Processing and Display</h2>
+      <p>Filtering is causal and stateful for real-time correctness: a Butterworth band-pass and a mains notch are combined into a single second-order-sections filter, evaluated with per-channel state carried across successive samples. Consequently, processing the signal in small increments yields the same result as processing it in full. Zero-phase filtering is reserved for offline analysis of recorded data. The acquisition, display, and recording concerns run on independent threads so that neither rendering nor disk activity can stall sampling. The displayed sample rate is measured over a two-second window rather than a cumulative average, so transient rate changes are observable.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span>Specifications</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption><b>Table 2.</b> Nominal operating parameters.</caption>
+          <tbody>
+            <tr><th>Channels</th><td class="spec">1 to N (front-end dependent)</td></tr>
+            <tr><th>Sample rate</th><td class="spec">up to 250 Hz per channel (ADS1115)</td></tr>
+            <tr><th>ADC resolution</th><td class="spec">16-bit, differential input</td></tr>
+            <tr><th>Passband</th><td class="spec">0.5&ndash;40 Hz, plus 50/60 Hz notch</td></tr>
+            <tr><th>Transport</th><td class="spec">USB serial, binary framed</td></tr>
+            <tr><th>Recording</th><td class="spec">CSV; EDF (clinical interchange)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:14.5px;color:var(--muted);">The ADS1115 imposes a total conversion ceiling of 860 samples per second shared across channels; higher channel counts call for a dedicated EEG front-end. Scalp recording requires proper electrical isolation of the host from mains power.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span>Operation</h2>
+      <p>The host is invoked from the command line. Listing 1 shows operation with the built-in emulator and with hardware.</p>
+      <div class="listing">
+<span class="cm"># No hardware: full pipeline on synthetic EEG</span>
+python main.py --simulate --channels 8 --fs 250
+
+<span class="cm"># Hardware: after flashing firmware/eeg_acquisition.ino</span>
+python main.py --port COM5 --fs 250 --record session.csv
+      </div>
+      <p class="caption-b"><b>Listing 1.</b> Invocation. Display controls: <b>F</b> toggles raw/filtered, <b>R</b> rescales amplitude, <b>Q</b> exits.</p>
+    </section>
+
+    <footer>
+      <span>PyEEG-RT — Technical Overview</span>
+      <span>Python 3.10+ · numpy · scipy · pyqtgraph</span>
+    </footer>
+
+  </div>
+</div>

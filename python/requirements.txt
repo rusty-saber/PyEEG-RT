@@ -1,0 +1,11 @@
+# Core acquisition + DSP (required)
+numpy>=1.24
+scipy>=1.10
+pyserial>=3.5
+
+# Real-time GUI (required for the visualizer; not needed for --headless)
+pyqtgraph>=0.13
+PyQt6>=6.5
+
+# Optional: EDF export for offline/clinical interchange
+pyedflib>=0.1.30
