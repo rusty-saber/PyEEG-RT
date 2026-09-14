@@ -108,7 +108,15 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the data flow, module
 responsibilities, the binary frame specification, the threading model, and the
 DSP design.
 
-## Author & License
+## Team
 
-PyEEG-RT is developed by **Saber Rzama** and released under the
-[MIT License](LICENSE) — © 2026 Saber Rzama.
+PyEEG-RT was built by:
+
+- Saber Rzama
+- Imane Mahaimeur
+- Mohamed Eddabbah
+- Rachid Benbrik
+
+## License
+
+Released under the [MIT License](LICENSE) — © 2026 Saber Rzama.
